@@ -1,6 +1,6 @@
 # Travaux pratiques Java — RMI, multithreading et sockets TCP
 
-Ce dépôt regroupe les **TP1 collections**, **TP2 fichiers**, **TP5 RMI**,
+Ce dépôt regroupe les **TP1 collections**, **TP2 fichiers**, **TP3 Swing**, **TP5 RMI**,
 **TP6 multithreading** et **TP7 sockets TCP**.
 Java 21 et Maven sont nécessaires. Aucune bibliothèque applicative externe.
 
@@ -32,6 +32,21 @@ java -cp target/classes tp.tp2.exercice5.Lire
 ```
 
 Le guide donne aussi les commandes de copie et de téléchargement de l'exercice 4.
+
+## TP3 — Interfaces graphiques Swing
+
+Les six exercices sont dans `src/main/java/tp/tp3`.
+Voir le [guide TP3](docs/TP3_SWING.md) et [l'énoncé](src/main/resources/TP3.pdf).
+Après compilation, lancer séparément :
+
+```powershell
+java -cp target/classes tp.tp3.exercice1.FenetreSimple
+java -cp target/classes tp.tp3.exercice2.CompteurClics
+java -cp target/classes tp.tp3.exercice3.Decouverte
+java -cp target/classes tp.tp3.exercice4.Calculatrice
+java -cp target/classes tp.tp3.exercice5.Dessin
+java -cp target/classes tp.tp3.exercice6.ImagePanneau
+```
 
 ## TP5 — Java RMI
 
@@ -97,6 +112,7 @@ java -cp target/classes:target/test-classes tp.tp6.VerificationMultithreading
 java -cp target/classes:target/test-classes tp.tp5.VerificationRmi
 java -cp target/classes:target/test-classes tp.tp1.VerificationCollections
 java -cp target/classes:target/test-classes tp.tp2.VerificationFichiers
+java -Djava.awt.headless=true -cp target/classes:target/test-classes tp.tp3.VerificationSwing
 ```
 
 Dans IntelliJ IDEA : ouvrir le `pom.xml` comme projet Maven, sélectionner le JDK 21,
