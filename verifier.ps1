@@ -7,6 +7,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Echec de verification des echanges.' }
     & java '-Dfile.encoding=UTF-8' -cp 'target/classes;target/test-classes' tp.tp6.VerificationMultithreading
     if ($LASTEXITCODE -ne 0) { throw 'Echec de verification du multithreading.' }
+    & java '-Dfile.encoding=UTF-8' -cp 'target/classes;target/test-classes' tp.tp5.VerificationRmi
+    if ($LASTEXITCODE -ne 0) { throw 'Echec de verification de RMI.' }
 }
 finally {
     Pop-Location

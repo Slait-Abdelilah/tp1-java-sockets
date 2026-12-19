@@ -1,7 +1,30 @@
-# Travaux pratiques Java — Multithreading et sockets TCP
+# Travaux pratiques Java — RMI, multithreading et sockets TCP
 
-Ce dépôt regroupe le **TP6 multithreading** et le **TP7 sockets TCP**.
+Ce dépôt regroupe le **TP5 RMI**, le **TP6 multithreading** et le **TP7 sockets TCP**.
 Java 21 et Maven sont nécessaires. Aucune bibliothèque applicative externe.
+
+## TP5 — Java RMI
+
+Un client utilise à distance un compte bancaire : crédit, débit et consultation du solde.
+Les quatre classes sont dans `src/main/java/tp/tp5`.
+Voir le [guide TP5](docs/TP5_RMI.md) et [l'énoncé](src/main/resources/TP5.pdf).
+
+Après compilation, démarrer le serveur dans un premier terminal :
+
+```powershell
+java -cp target/classes tp.tp5.Serveur
+```
+
+Puis lancer le client dans un deuxième terminal :
+
+```powershell
+java -cp target/classes tp.tp5.Client localhost 1099 solde
+java -cp target/classes tp.tp5.Client localhost 1099 crediter 10
+java -cp target/classes tp.tp5.Client localhost 1099 debiter 5
+```
+
+Le solde initial est de 15.50 DH. Le registre RMI est créé automatiquement.
+Le guide explique le lancement depuis un autre répertoire et une autre machine.
 
 ## TP6 — Multithreading
 
@@ -35,12 +58,13 @@ mvn test
 ```
 
 `mvn test` compile les sources et les programmes de vérification.
-Le script `verifier.ps1` exécute ensuite les tests des deux TP.
+Le script `verifier.ps1` exécute ensuite les tests des trois TP.
 Sous Linux/macOS, après `mvn test` :
 
 ```bash
 java -cp target/classes:target/test-classes tp.VerificationIntegration
 java -cp target/classes:target/test-classes tp.tp6.VerificationMultithreading
+java -cp target/classes:target/test-classes tp.tp5.VerificationRmi
 ```
 
 Dans IntelliJ IDEA : ouvrir le `pom.xml` comme projet Maven, sélectionner le JDK 21,
