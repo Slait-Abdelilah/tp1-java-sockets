@@ -1,0 +1,140 @@
+# TP n°7 — Programmation réseau Java avec les sockets TCP
+
+Solution des trois exercices du TP n°7 sur les sockets TCP.
+Java 21 et Maven sont nécessaires. Aucune bibliothèque applicative externe.
+
+## Compiler et vérifier
+
+Depuis la racine du projet :
+
+```powershell
+mvn test
+.\verifier.ps1
+```
+
+`mvn test` compile les sources et le programme de vérification.
+Le script `verifier.ps1` exécute ensuite les tests d'intégration réels.
+Sous Linux/macOS, après `mvn test` :
+
+```bash
+java -cp target/classes:target/test-classes tp.VerificationIntegration
+```
+
+Dans IntelliJ IDEA : ouvrir le `pom.xml` comme projet Maven, sélectionner le JDK 21,
+puis exécuter le `main` du serveur avant celui du client.
+Les arguments se règlent dans **Run > Edit Configurations > Program arguments**.
+
+## Exercice 1 — Phrase et accusé de réception
+
+Ouvrir deux terminaux à la racine du projet.
+
+Terminal serveur :
+
+```powershell
+java -cp target/classes tp.exercice1.SocketServeur 10000
+```
+
+Terminal client :
+
+```powershell
+java -cp target/classes tp.exercice1.SocketClient localhost 10000
+```
+
+Le client envoie « ma première socket » ; le serveur affiche la phrase et
+l'adresse du client, puis répond « bien reçu ».
+Phrase personnalisée :
+
+```powershell
+java -cp target/classes tp.exercice1.SocketClient localhost 10000 "Bonjour serveur"
+```
+
+Le code des deux classes est commenté. Le serveur traite une connexion, puis s'arrête.
+
+## Exercice 2 — Objet voiture
+
+Terminal serveur (ajout de 50 litres) :
+
+```powershell
+java -cp target/classes tp.exercice2.ServeurVoiture 10000 50
+```
+
+Terminal client :
+
+```powershell
+java -cp target/classes tp.exercice2.ClientVoiture localhost 10000 Berline Renault
+```
+
+La voiture part avec 0 litre et revient avec 50/300 litres. Le serveur appelle
+`setCarburant()`, puis retourne l'objet modifié au client.
+Pour constater le débordement, relancer le serveur avec `350` au lieu de `50`,
+puis relancer le client : résultat 300/300 litres et 50 litres débordés.
+Le serveur traite une connexion, puis s'arrête.
+
+## Exercice 3 — Personnes et identifiant
+
+Terminal serveur :
+
+```powershell
+java -cp target/classes tp.exercice3.ServeurPersonnes 10000
+```
+
+Terminal client :
+
+```powershell
+java -cp target/classes tp.exercice3.ClientPersonnes localhost 10000 20 Amine 22 Sara
+```
+
+Chaque paire est composée d'un âge puis d'un nom. Mettre un nom contenant des
+espaces entre guillemets. Sans paire, le client utilise Amine, 20 ans.
+Chaque personne reçoit en réponse l'identifiant de sa connexion cliente.
+Amine et Sara reçoivent donc tous deux 1. Un second lancement du client reçoit 2.
+Le serveur reste actif ; arrêter avec **Ctrl+C**. Pour le limiter à deux clients :
+
+```powershell
+java -cp target/classes tp.exercice3.ServeurPersonnes 10000 2
+```
+
+## Tester sur deux machines
+
+1. Installer Java 21 sur les deux machines et copier le projet compilé, ou le compiler sur chacune.
+2. Relier les machines au même réseau accessible.
+3. Sur le serveur, exécuter `ipconfig` (Windows) et relever son IPv4,
+   par exemple `192.168.1.20`.
+4. Démarrer le serveur de l'exercice choisi sur le port 10000.
+5. Si nécessaire, autoriser Java ou le port TCP 10000 dans le pare-feu du serveur
+   pour le réseau privé utilisé.
+6. Sur l'autre machine, lancer le client en remplaçant `localhost` par cette IPv4 :
+
+```powershell
+java -cp target/classes tp.exercice1.SocketClient 192.168.1.20 10000
+java -cp target/classes tp.exercice2.ClientVoiture 192.168.1.20 10000 Berline Renault
+java -cp target/classes tp.exercice3.ClientPersonnes 192.168.1.20 10000 20 Amine
+```
+
+Ces commandes sont trois essais séparés : lancer le serveur correspondant avant chacun.
+Le port doit être identique des deux côtés. Les serveurs écoutent sur les interfaces
+disponibles. Les essais sur deux machines demandent une seconde machine et restent
+à effectuer dans votre environnement.
+
+## Dépannage
+
+- **Connection refused** : démarrer d'abord le serveur et vérifier l'adresse et le port.
+- **Address already in use** : arrêter le serveur précédent ou choisir un autre port.
+- **Connect timed out** : vérifier le réseau, l'IPv4 et le pare-feu.
+- **Read timed out** : le correspondant n'a pas envoyé les données attendues en 15 secondes.
+- **ClassNotFoundException** : exécuter les commandes depuis la racine après compilation.
+- Le délai de connexion client est de 5 secondes. Le délai de lecture est de 15 secondes.
+  L'attente d'une nouvelle connexion par le serveur n'a pas de limite de temps.
+
+## Compte rendu et GitHub
+
+Voir [le compte rendu](docs/COMPTE_RENDU.md) pour les protocoles, schémas et choix.
+Le projet est disponible dans le dépôt
+[Slait-Abdelilah/tp1-java-sockets](https://github.com/Slait-Abdelilah/tp1-java-sockets).
+Pour le récupérer :
+
+```powershell
+git clone https://github.com/Slait-Abdelilah/tp1-java-sockets.git
+cd tp1-java-sockets
+mvn test
+```
