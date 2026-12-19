@@ -1,7 +1,29 @@
-# TP n°7 — Programmation réseau Java avec les sockets TCP
+# Travaux pratiques Java — Multithreading et sockets TCP
 
-Solution des trois exercices du TP n°7 sur les sockets TCP.
+Ce dépôt regroupe le **TP6 multithreading** et le **TP7 sockets TCP**.
 Java 21 et Maven sont nécessaires. Aucune bibliothèque applicative externe.
+
+## TP6 — Multithreading
+
+Les solutions sont dans `src/main/java/tp/tp6`, un package par exercice.
+Voir le [compte rendu TP6](docs/TP6_MULTITHREADING.md) pour les réponses,
+les explications et les expériences, ainsi que [l'énoncé](src/main/resources/TP6_multithreading.pdf).
+L'exercice 1 est théorique ; l'exercice 4 illustre les deux méthodes de création.
+Le dernier exercice du PDF est numéroté 7 ici pour éviter le doublon de numéro 5.
+
+Après compilation, lancer chaque exercice séparément :
+
+```powershell
+java -cp target/classes tp.tp6.exercice2.Main
+java -cp target/classes tp.tp6.exercice3.Main
+java -cp target/classes tp.tp6.exercice4.Main
+java -cp target/classes tp.tp6.exercice5.DemonstrationIncorrecte
+java -cp target/classes tp.tp6.exercice5.Main
+java -cp target/classes tp.tp6.exercice6.Main 10
+java -cp target/classes tp.tp6.exercice7.Main 20 10 1000 1000
+```
+
+Le TP7 conserve ses packages et commandes de lancement ci-dessous.
 
 ## Compiler et vérifier
 
@@ -12,19 +34,20 @@ mvn test
 .\verifier.ps1
 ```
 
-`mvn test` compile les sources et le programme de vérification.
-Le script `verifier.ps1` exécute ensuite les tests d'intégration réels.
+`mvn test` compile les sources et les programmes de vérification.
+Le script `verifier.ps1` exécute ensuite les tests des deux TP.
 Sous Linux/macOS, après `mvn test` :
 
 ```bash
 java -cp target/classes:target/test-classes tp.VerificationIntegration
+java -cp target/classes:target/test-classes tp.tp6.VerificationMultithreading
 ```
 
 Dans IntelliJ IDEA : ouvrir le `pom.xml` comme projet Maven, sélectionner le JDK 21,
 puis exécuter le `main` du serveur avant celui du client.
 Les arguments se règlent dans **Run > Edit Configurations > Program arguments**.
 
-## Exercice 1 — Phrase et accusé de réception
+## TP7 — Exercice 1 : phrase et accusé de réception
 
 Ouvrir deux terminaux à la racine du projet.
 
@@ -50,7 +73,7 @@ java -cp target/classes tp.exercice1.SocketClient localhost 10000 "Bonjour serve
 
 Le code des deux classes est commenté. Le serveur traite une connexion, puis s'arrête.
 
-## Exercice 2 — Objet voiture
+## TP7 — Exercice 2 : objet voiture
 
 Terminal serveur (ajout de 50 litres) :
 
@@ -70,7 +93,7 @@ Pour constater le débordement, relancer le serveur avec `350` au lieu de `50`,
 puis relancer le client : résultat 300/300 litres et 50 litres débordés.
 Le serveur traite une connexion, puis s'arrête.
 
-## Exercice 3 — Personnes et identifiant
+## TP7 — Exercice 3 : personnes et identifiant
 
 Terminal serveur :
 
