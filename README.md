@@ -1,7 +1,20 @@
 # Travaux pratiques Java — RMI, multithreading et sockets TCP
 
-Ce dépôt regroupe le **TP5 RMI**, le **TP6 multithreading** et le **TP7 sockets TCP**.
+Ce dépôt regroupe le **TP1 collections**, le **TP5 RMI**, le **TP6 multithreading** et le **TP7 sockets TCP**.
 Java 21 et Maven sont nécessaires. Aucune bibliothèque applicative externe.
+
+## TP1 — Livres et collections
+
+Les quatre exercices sont dans `src/main/java/tp/tp1`.
+Voir le [guide TP1](docs/TP1_COLLECTIONS.md) et [l'énoncé](src/main/resources/TP1-POO.pdf).
+Après compilation :
+
+```powershell
+java -cp target/classes tp.tp1.exercice1.TestLivre
+java -cp target/classes tp.tp1.exercice2.Main
+java -cp target/classes tp.tp1.exercice3.Main
+java -cp target/classes tp.tp1.exercice4.Main
+```
 
 ## TP5 — Java RMI
 
@@ -58,13 +71,14 @@ mvn test
 ```
 
 `mvn test` compile les sources et les programmes de vérification.
-Le script `verifier.ps1` exécute ensuite les tests des trois TP.
+Le script `verifier.ps1` exécute ensuite les tests de tous les TP réalisés.
 Sous Linux/macOS, après `mvn test` :
 
 ```bash
 java -cp target/classes:target/test-classes tp.VerificationIntegration
 java -cp target/classes:target/test-classes tp.tp6.VerificationMultithreading
 java -cp target/classes:target/test-classes tp.tp5.VerificationRmi
+java -cp target/classes:target/test-classes tp.tp1.VerificationCollections
 ```
 
 Dans IntelliJ IDEA : ouvrir le `pom.xml` comme projet Maven, sélectionner le JDK 21,

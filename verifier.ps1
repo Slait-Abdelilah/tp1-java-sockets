@@ -3,6 +3,8 @@ Push-Location $PSScriptRoot
 try {
     & mvn test
     if ($LASTEXITCODE -ne 0) { throw 'Echec de compilation Maven.' }
+    & java '-Dfile.encoding=UTF-8' -cp 'target/classes;target/test-classes' tp.tp1.VerificationCollections
+    if ($LASTEXITCODE -ne 0) { throw 'Echec de verification du TP1.' }
     & java '-Dfile.encoding=UTF-8' -cp 'target/classes;target/test-classes' tp.VerificationIntegration
     if ($LASTEXITCODE -ne 0) { throw 'Echec de verification des echanges.' }
     & java '-Dfile.encoding=UTF-8' -cp 'target/classes;target/test-classes' tp.tp6.VerificationMultithreading
