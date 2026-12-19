@@ -1,8 +1,8 @@
-# Travaux pratiques Java — RMI, multithreading et sockets TCP
+# Travaux pratiques Java — TP1 à TP7
 
-Ce dépôt regroupe les **TP1 collections**, **TP2 fichiers**, **TP3 Swing**, **TP5 RMI**,
+Ce dépôt regroupe les **TP1 collections**, **TP2 fichiers**, **TP3 Swing**, **TP4 JDBC**, **TP5 RMI**,
 **TP6 multithreading** et **TP7 sockets TCP**.
-Java 21 et Maven sont nécessaires. Aucune bibliothèque applicative externe.
+Java 21 et Maven sont nécessaires. Le TP4 utilise le pilote MySQL fourni par Maven.
 
 ## TP1 — Livres et collections
 
@@ -47,6 +47,21 @@ java -cp target/classes tp.tp3.exercice4.Calculatrice
 java -cp target/classes tp.tp3.exercice5.Dessin
 java -cp target/classes tp.tp3.exercice6.ImagePanneau
 ```
+
+## TP4 — JDBC, MySQL et formulaire Swing
+
+Les deux exercices sont dans `src/main/java/tp/tp4`.
+Voir le [guide TP4](docs/TP4_JDBC.md) et [l'énoncé](src/main/resources/TP4.pdf).
+Importer `src/main/resources/tp4/schema.sql` dans MySQL ou MariaDB,
+puis configurer la connexion selon le guide.
+
+```powershell
+mvn test dependency:copy-dependencies "-DincludeScope=test"
+java -cp "target/classes;target/dependency/*" tp.tp4.Testdb
+java -cp "target/classes;target/dependency/*" tp.tp4.GestionBD
+```
+
+Le formulaire permet d'ajouter, afficher, modifier et supprimer des personnes.
 
 ## TP5 — Java RMI
 
@@ -98,13 +113,13 @@ Le TP7 conserve ses packages et commandes de lancement ci-dessous.
 Depuis la racine du projet :
 
 ```powershell
-mvn test
+mvn test dependency:copy-dependencies "-DincludeScope=test"
 .\verifier.ps1
 ```
 
 `mvn test` compile les sources et les programmes de vérification.
 Le script `verifier.ps1` exécute ensuite les tests de tous les TP réalisés.
-Sous Linux/macOS, après `mvn test` :
+Sous Linux/macOS, après `mvn test dependency:copy-dependencies -DincludeScope=test` :
 
 ```bash
 java -cp target/classes:target/test-classes tp.VerificationIntegration
@@ -113,6 +128,7 @@ java -cp target/classes:target/test-classes tp.tp5.VerificationRmi
 java -cp target/classes:target/test-classes tp.tp1.VerificationCollections
 java -cp target/classes:target/test-classes tp.tp2.VerificationFichiers
 java -Djava.awt.headless=true -cp target/classes:target/test-classes tp.tp3.VerificationSwing
+java -Djava.awt.headless=true -cp 'target/classes:target/test-classes:target/dependency/*' tp.tp4.VerificationJdbc
 ```
 
 Dans IntelliJ IDEA : ouvrir le `pom.xml` comme projet Maven, sélectionner le JDK 21,
