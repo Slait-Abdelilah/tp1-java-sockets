@@ -1,6 +1,7 @@
 # Travaux pratiques Java — RMI, multithreading et sockets TCP
 
-Ce dépôt regroupe le **TP1 collections**, le **TP5 RMI**, le **TP6 multithreading** et le **TP7 sockets TCP**.
+Ce dépôt regroupe les **TP1 collections**, **TP2 fichiers**, **TP5 RMI**,
+**TP6 multithreading** et **TP7 sockets TCP**.
 Java 21 et Maven sont nécessaires. Aucune bibliothèque applicative externe.
 
 ## TP1 — Livres et collections
@@ -15,6 +16,22 @@ java -cp target/classes tp.tp1.exercice2.Main
 java -cp target/classes tp.tp1.exercice3.Main
 java -cp target/classes tp.tp1.exercice4.Main
 ```
+
+## TP2 — Entrées/sorties et fichiers
+
+Les cinq exercices sont dans `src/main/java/tp/tp2`.
+Voir le [guide TP2](docs/TP2_FICHIERS.md) et [l'énoncé](src/main/resources/TP2.pdf).
+Après compilation, exemples de lancement :
+
+```powershell
+java -cp target/classes tp.tp2.exercice1.Moyenne
+java -cp target/classes tp.tp2.exercice2.Arborescence src
+java -cp target/classes tp.tp2.exercice3.Main . .pdf 0
+java -cp target/classes tp.tp2.exercice5.Ecrire
+java -cp target/classes tp.tp2.exercice5.Lire
+```
+
+Le guide donne aussi les commandes de copie et de téléchargement de l'exercice 4.
 
 ## TP5 — Java RMI
 
@@ -79,6 +96,7 @@ java -cp target/classes:target/test-classes tp.VerificationIntegration
 java -cp target/classes:target/test-classes tp.tp6.VerificationMultithreading
 java -cp target/classes:target/test-classes tp.tp5.VerificationRmi
 java -cp target/classes:target/test-classes tp.tp1.VerificationCollections
+java -cp target/classes:target/test-classes tp.tp2.VerificationFichiers
 ```
 
 Dans IntelliJ IDEA : ouvrir le `pom.xml` comme projet Maven, sélectionner le JDK 21,
